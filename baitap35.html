@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đăng Ký Tài Khoản</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0e7ff 0%, #f8fafc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      color: #1e293b;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+    }
+
+    .card-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .card-header h1 {
+      font-size: 1.6rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .card-header p {
+      font-size: 0.92rem;
+      color: #64748b;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .input-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    input[type="password"],
+    .password-input {
+      padding-right: 64px;
+    }
+
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    input.is-invalid {
+      border-color: #dc2626;
+    }
+
+    input.is-valid {
+      border-color: #16a34a;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #2563eb;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .toggle-password:hover {
+      background: #eff6ff;
+    }
+
+    .password-rules {
+      list-style: none;
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #64748b;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+    }
+
+    .password-rules li.met {
+      color: #16a34a;
+      font-weight: 600;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: #2563eb;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      font-size: 0.9rem;
+      color: #475569;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .error-text {
+      display: block;
+      min-height: 18px;
+      margin-top: 5px;
+      font-size: 0.82rem;
+      color: #dc2626;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .status-banner {
+      display: none;
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    /* Responsive cho màn hình điện thoại nhỏ */
+    @media (max-width: 480px) {
+      .card {
+        padding: 24px 18px;
+        border-radius: 12px;
+      }
+
+      .card-header h1 {
+        font-size: 1.35rem;
+      }
+
+      .password-rules {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="card-header">
+      <h1>Đăng Ký Tài Khoản</h1>
+      <p>Tạo tài khoản mới để trải nghiệm dịch vụ</p>
+    </div>
+
+    <form id="registerForm" novalidate>
+      <div class="form-group">
+        <label class="field-label" for="fullName">Họ và tên</label>
+        <input
+          type="text"
+          id="fullName"
+          placeholder="Nhập họ và tên của bạn"
+          maxlength="80"
+          autocomplete="name"
+        >
+        <small class="error-text" id="nameError"></small>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          placeholder="example@domain.com"
+          maxlength="120"
+          autocomplete="email"
+        >
+        <small class="error-text" id="emailError"></small>
+      </div>
+
+      <div class="form-group">
+        <label class="field-label" for="password">Mật khẩu</label>
+        <div class="input-wrapper">
+          <input
+            type="password"
+            id="password"
+            class="password-input"
+            placeholder="Nhập mật khẩu"
+            maxlength="64"
+            autocomplete="new-password"
+          >
+          <button type="button" class="toggle-password" id="togglePassword">Hiện</button>
+        </div>
+        <ul class="password-rules" id="passwordRules">
+          <li id="ruleLength">• Ít nhất 8 ký tự</li>
+          <li id="ruleUpper">• Có chữ hoa (A-Z)</li>
+          <li id="ruleLower">• Có chữ thường (a-z)</li>
+          <li id="ruleNumber">• Có chữ số (0-9)</li>
+        </ul>
+        <small class="error-text" id="passwordError"></small>
+      </div>
+
+      <div class="form-group">
+        <div class="checkbox-group">
+          <input type="checkbox" id="terms">
+          <label for="terms">Tôi đã đọc và đồng ý với Điều khoản dịch vụ &amp; Chính sách bảo mật.</label>
+        </div>
+        <small class="error-text" id="termsError"></small>
+      </div>
+
+      <button type="submit" class="btn-submit">Đăng ký</button>
+    </form>
+
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const form = document.getElementById("registerForm");
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const termsCheckbox = document.getElementById("terms");
+    const togglePasswordBtn = document.getElementById("togglePassword");
+    const statusBanner = document.getElementById("statusBanner");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const passwordError = document.getElementById("passwordError");
+    const termsError = document.getElementById("termsError");
+
+    const STORAGE_KEY = "registered_users";
+
+    // Bật / tắt hiển thị mật khẩu
+    togglePasswordBtn.addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      togglePasswordBtn.textContent = isHidden ? "Ẩn" : "Hiện";
+    });
+
+    // Cập nhật trạng thái trực quan các điều kiện mật khẩu khi gõ
+    passwordInput.addEventListener("input", () => {
+      const val = passwordInput.value;
+      document.getElementById("ruleLength").classList.toggle("met", val.length >= 8);
+      document.getElementById("ruleUpper").classList.toggle("met", /[A-Z]/.test(val));
+      document.getElementById("ruleLower").classList.toggle("met", /[a-z]/.test(val));
+      document.getElementById("ruleNumber").classList.toggle("met", /[0-9]/.test(val));
+    });
+
+    // Hàm băm mật khẩu bằng SHA-256 (Web Crypto API) trước khi lưu vào LocalStorage
+    async function hashPassword(plainText) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(plainText);
+        const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        return hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Dự phòng nếu môi trường không hỗ trợ crypto.subtle
+      return btoa(unescape(encodeURIComponent(plainText)));
+    }
+
+    function setFieldState(inputEl, errorEl, message) {
+      errorEl.textContent = message;
+      if (message) {
+        inputEl.classList.add("is-invalid");
+        inputEl.classList.remove("is-valid");
+        return false;
+      }
+      inputEl.classList.remove("is-invalid");
+      inputEl.classList.add("is-valid");
+      return true;
+    }
+
+    function validateForm() {
+      const nameVal = fullNameInput.value.trim();
+      const emailVal = emailInput.value.trim().toLowerCase();
+      const passwordVal = passwordInput.value;
+
+      // 1. Validate Tên
+      let nameMsg = "";
+      if (!nameVal) {
+        nameMsg = "Vui lòng nhập họ và tên.";
+      } else if (nameVal.length < 2) {
+        nameMsg = "Họ và tên phải có ít nhất 2 ký tự.";
+      }
+      const isNameValid = setFieldState(fullNameInput, nameError, nameMsg);
+
+      // 2. Validate Email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      let emailMsg = "";
+      if (!emailVal) {
+        emailMsg = "Vui lòng nhập địa chỉ email.";
+      } else if (!emailRegex.test(emailVal)) {
+        emailMsg = "Email không đúng định dạng (ví dụ: ten@gmail.com).";
+      }
+      const isEmailValid = setFieldState(emailInput, emailError, emailMsg);
+
+      // 3. Validate Mật khẩu (ít nhất 8 ký tự, có chữ hoa, chữ thường, số)
+      const hasMinLength = passwordVal.length >= 8;
+      const hasUpperCase = /[A-Z]/.test(passwordVal);
+      const hasLowerCase = /[a-z]/.test(passwordVal);
+      const hasNumber = /[0-9]/.test(passwordVal);
+
+      let passwordMsg = "";
+      if (!passwordVal) {
+        passwordMsg = "Vui lòng nhập mật khẩu.";
+      } else if (!hasMinLength || !hasUpperCase || !hasLowerCase || !hasNumber) {
+        passwordMsg = "Mật khẩu cần ít nhất 8 ký tự, gồm chữ hoa, chữ thường và số.";
+      }
+      const isPasswordValid = setFieldState(passwordInput, passwordError, passwordMsg);
+
+      // 4. Validate Checkbox điều khoản
+      let isTermsValid = true;
+      if (!termsCheckbox.checked) {
+        termsError.textContent = "Bạn cần đồng ý với điều khoản để tiếp tục.";
+        isTermsValid = false;
+      } else {
+        termsError.textContent = "";
+      }
+
+      return isNameValid && isEmailValid && isPasswordValid && isTermsValid;
+    }
+
+    // Xử lý sự kiện submit
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      statusBanner.className = "status-banner";
+      statusBanner.textContent = "";
+
+      if (!validateForm()) {
+        return;
+      }
+
+      const name = fullNameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      const passwordHash = await hashPassword(passwordInput.value);
+
+      const existingUsers = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const isDuplicate = existingUsers.some((user) => user.email === email);
+
+      if (isDuplicate) {
+        setFieldState(emailInput, emailError, "Email này đã được đăng ký trước đó.");
+        return;
+      }
+
+      const newUser = {
+        id: Date.now(),
+        name,
+        email,
+        passwordHash,
+        agreedToTerms: true,
+        createdAt: new Date().toISOString()
+      };
+
+      existingUsers.push(newUser);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existingUsers));
+
+      // Hiển thị thông báo thành công bằng textContent (tránh XSS)
+      statusBanner.classList.add("success");
+      statusBanner.textContent = `Đăng ký thành công! Tài khoản "${name}" (${email}) đã được lưu vào LocalStorage.`;
+
+      // Reset form và trạng thái giao diện
+      form.reset();
+      [fullNameInput, emailInput, passwordInput].forEach((el) => el.classList.remove("is-valid"));
+      document.querySelectorAll("#passwordRules li").forEach((li) => li.classList.remove("met"));
+      passwordInput.type = "password";
+      togglePasswordBtn.textContent = "Hiện";
+    });
+  </script>
+</body>
+</html>
